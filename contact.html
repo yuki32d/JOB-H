@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | RecruiTrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16313F; --navy-soft:#1B4965; --teal:#4FA8C0; --teal-light:#EAF5F8; --teal-bg:#F3FAFB; --amber:#E8943C; --ink:#16313F; --muted:#5C7480; --border:#DCE9ED; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;}
+  .brand-logo {display:flex;align-items:center;height:46px;}
+  .brand-logo svg {height:100%;width:auto;}
+  
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{font-size:15px;font-weight:600;color:var(--navy-soft);position:relative;padding:4px 0;transition:color .15s ease;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-links a.active{color:var(--teal);}
+  .nav-links a.active::after{content:'';position:absolute;bottom:-14px;left:0;right:0;height:3px;background:var(--teal);border-radius:2px;}
+  
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:14px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;transition:background .15s ease;border:none;width:100%;}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--teal);}
+
+  .contact-section{padding:80px 0 100px;}
+  .contact-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+  
+  .info-sidebar h1{font-size:42px;margin-bottom:20px;line-height:1.15;}
+  .info-sidebar p{color:var(--muted);font-size:16px;margin-bottom:32px;}
+  
+  .meta-lines{display:flex;flex-direction:column;gap:20px;}
+  .meta-item h4{font-size:14px;text-transform:uppercase;color:var(--teal);letter-spacing:0.05em;margin-bottom:4px;}
+  .meta-item p{color:var(--navy-soft);font-size:16px;font-weight:600;}
+
+  .form-card{background:var(--teal-bg);border:1px solid var(--border);padding:48px;border-radius:16px;}
+  .form-grid{display:flex;flex-direction:column;gap:24px;}
+  .form-group{display:flex;flex-direction:column;gap:8px;}
+  .form-group label{font-size:14px;font-weight:600;color:var(--navy);}
+  .form-group input, .form-group select, .form-group textarea{padding:14px;border:1px solid var(--border);border-radius:8px;font-family:'Inter',sans-serif;font-size:15px;background:#fff;}
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus{outline:2px solid var(--teal);outline-offset: -1px;}
+
+  /* Comprehensive Professional Footer */
+  footer{background:var(--navy);color:#A9C8D4;padding:80px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.5fr repeat(4, 1fr);gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .footer-brand-container {display: flex;flex-direction: column;gap: 20px;}
+  .footer-tagline{font-size:14px;max-width:260px;line-height:1.5;color:#7F9DAB;}
+  .footer-col h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:20px;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.05em;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{font-size:14px;color:#A9C8D4;transition:color .15s ease;}
+  .footer-col a:hover, .footer-col a:focus-visible{color:#fff;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;font-size:13px;color:#7F9DAB;flex-wrap:wrap;gap:16px;}
+  .footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+  .footer-bottom-links a{color:#7F9DAB;transition:color .15s ease;}
+  .footer-bottom-links a:hover{color:#fff;}
+
+  @media(max-width:1024px){
+    .footer-grid{grid-template-columns:1fr 1fr;gap:48px 32px;}
+    .footer-brand-container {grid-column: span 2;}
+  }
+  @media(max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-brand-container {grid-column: span 1;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="brand-logo" aria-label="RecruiTrain home">
+      <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+        <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+        <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+        <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+        <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+        <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#16313F" letter-spacing="-1">Recrui</text>
+        <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+        <path d="M260 23L272 34L302 14" stroke="#16313F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+        <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#3E7488" letter-spacing="2">Skill • Select • Succeed</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="about.html">About us</a>
+      <a href="employers.html">Employers</a>
+      <a href="seekers.html">Job seekers</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-primary" style="padding:12px 24px;">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<main class="contact-section wrap">
+  <div class="contact-layout">
+    <div class="info-sidebar">
+      <h1>Let's Start Your Verification Path</h1>
+      <p>Reach out to our global team to secure structured candidate tracking channels or map out your individual credential validation files.</p>
+      
+      <div class="meta-lines">
+        <div class="meta-item">
+          <h4>Corporate Headquarters</h4>
+          <p>Berlin Operations Cluster, Germany</p>
+        </div>
+        <div class="meta-item">
+          <h4>Direct Inquiries</h4>
+          <p>operations@recruitrain.example</p>
+        </div>
+        <div class="meta-item">
+          <h4>Response Threshold</h4>
+          <p>Within 24 business hours</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form class="form-grid" onsubmit="event.preventDefault(); alert('Verification data routed successfully.');">
+        <div class="form-group">
+          <label for="intent">Your Profile Classification</label>
+          <select id="intent">
+            <option>I represent an Employer seeking talent infrastructure</option>
+            <option>I am a Professional evaluating relocation options</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="name">Full Name / Corporate Entity</label>
+          <input type="text" id="name" required placeholder="e.g. Healthcare Operations Team">
+        </div>
+        <div class="form-group">
+          <label for="email">Contact Email Address</label>
+          <input type="email" id="email" required placeholder="name@domain.com">
+        </div>
+        <div class="form-group">
+          <label for="msg">Scope of Sourcing Need / Specialization</label>
+          <textarea id="msg" rows="4" placeholder="Briefly specify your target industry sector or qualification parameters..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit Verification Inquiry</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-container">
+        <a href="index.html" class="brand-logo">
+          <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+            <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+            <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+            <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+            <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+            <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="-1">Recrui</text>
+            <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+            <path d="M260 23L272 34L302 14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+            <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#A9C8D4" letter-spacing="2">Skill • Select • Succeed</text>
+          </svg>
+        </a>
+        <p class="footer-tagline">Proof-based recruitment for skilled talent and trusted employers across Europe.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Navigation" data-de="Navigation">Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home Overview</a></li>
+          <li><a href="about.html">About Our Mission</a></li>
+          <li><a href="employers.html">Corporate Solutions</a></li>
+          <li><a href="seekers.html">Global Talent Pool</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Industries" data-de="Branchen">Industries</h4>
+        <ul>
+          <li><a href="employers.html">Healthcare Systems</a></li>
+          <li><a href="employers.html">Industrial &amp; Trades</a></li>
+          <li><a href="employers.html">Information Tech</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Candidate Hub" data-de="Bewerber-Center">Candidate Hub</h4>
+        <ul>
+          <li><a href="seekers.html">Verification Path</a></li>
+          <li><a href="seekers.html">Credential Recognition</a></li>
+          <li><a href="seekers.html">Language Scaling</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact" data-de="Kontakt">Contact</h4>
+        <ul>
+          <li><a href="mailto:info@recruitrain.example">info@recruitrain.example</a></li>
+          <li><a href="#">[Phone / WhatsApp]</a></li>
+          <li><a href="#">[Office Address]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 RecruiTrain. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="#" id="cookie-settings-link">Cookie settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

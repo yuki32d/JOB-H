@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecruiTrain | Proof-based recruitment for skilled talent and trusted employers</title>
+<meta name="description" content="RecruiTrain connects skilled healthcare, trade, and IT professionals with verified employers across Europe through a clear, accountable recruitment process.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16313F;
+    --navy-soft:#1B4965;
+    --teal:#4FA8C0;
+    --teal-light:#EAF5F8;
+    --teal-bg:#F3FAFB;
+    --amber:#E8943C;
+    --amber-light:#FCEFE0;
+    --ink:#16313F;
+    --muted:#5C7480;
+    --border:#DCE9ED;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* Skip link for accessibility */
+  .skip-link{
+    position:absolute;left:-9999px;top:0;
+    background:var(--navy);color:#fff;padding:10px 18px;z-index:200;
+  }
+  .skip-link:focus{left:16px;top:16px;}
+
+  /* Header Styles adapted for high-fidelity SVG */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;}
+  .brand-logo {
+    display:flex;
+    align-items:center;
+    height:46px;
+  }
+  .brand-logo svg {
+    height:100%;
+    width:auto;
+  }
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{
+    font-size:15px;font-weight:600;color:var(--navy-soft);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--teal);}
+  .nav-actions{display:flex;gap:14px;align-items:center;}
+  .lang-toggle{
+    font-size:13px;font-weight:600;color:var(--muted);
+    border:1px solid var(--border);border-radius:6px;padding:6px 10px;
+    background:none;cursor:pointer;
+  }
+  .lang-toggle:hover{border-color:var(--teal);color:var(--teal);}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:15px;
+    padding:13px 26px;border-radius:8px;
+    border:1.5px solid transparent;cursor:pointer;
+    transition:transform .12s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover, .btn-primary:focus-visible{background:var(--teal);}
+  .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy);}
+  .btn-outline:hover, .btn-outline:focus-visible{background:var(--navy);color:#fff;}
+  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+
+  /* Hero */
+  .hero{
+    background:var(--teal-bg);
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:56px;
+    align-items:center;
+    padding-bottom:64px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;color:var(--teal);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);}
+  .hero h1{font-size:48px;line-height:1.12;margin-bottom:20px;}
+  .hero h1 .accent{color:var(--teal);}
+  .hero-sub{font-size:17px;color:var(--muted);max-width:480px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-trust{display:flex;gap:32px;flex-wrap:wrap;}
+  .hero-trust div{font-size:14px;color:var(--muted);}
+  .hero-trust strong{display:block;font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:var(--navy);}
+
+  /* Hero visual */
+  .hero-visual{position:relative;}
+  .photo-card{
+    background:linear-gradient(180deg,#CFE7EE 0%, #B8DCE6 100%);
+    border-radius:20px;
+    aspect-ratio:4/5;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .photo-placeholder{
+    text-align:center;color:#3E7488;padding:32px;
+  }
+  .photo-placeholder .ti{font-size:48px;margin-bottom:12px;display:block;}
+  .photo-placeholder p{font-size:13px;font-weight:600;max-width:220px;margin:0 auto;}
+  .verify-badge{
+    position:absolute;bottom:24px;left:24px;
+    background:var(--white);border-radius:14px;
+    padding:14px 18px;
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--border);
+    box-shadow:0 8px 24px rgba(22,49,63,0.08);
+  }
+  .verify-badge .icon{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--amber-light);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--amber);font-size:20px;flex-shrink:0;
+  }
+  .verify-badge .label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
+  .verify-badge .value{font-size:16px;font-weight:800;font-family:'Manrope',sans-serif;color:var(--navy);}
+  .float-stat{
+    position:absolute;top:28px;right:-18px;
+    background:var(--navy);color:#fff;
+    border-radius:14px;padding:16px 20px;
+    box-shadow:0 8px 24px rgba(22,49,63,0.18);
+  }
+  .float-stat .value{font-size:24px;font-weight:800;font-family:'Manrope',sans-serif;}
+  .float-stat .label{font-size:12px;color:#A9C8D4;margin-top:2px;}
+
+  /* Sections */
+  section{padding:88px 0;}
+  .section-head{max-width:620px;margin-bottom:48px;}
+  .section-eyebrow{
+    font-size:13px;font-weight:700;color:var(--teal);
+    text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;
+  }
+  .section-head h2{font-size:34px;line-height:1.2;margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:16px;}
+
+  /* Who we support cards */
+  .support-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .support-card{
+    background:var(--white);border:1px solid var(--border);
+    border-radius:16px;padding:28px 24px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .support-card:hover{border-color:var(--teal);transform:translateY(-4px);}
+  .support-card .icon{
+    width:48px;height:48px;border-radius:12px;
+    background:var(--teal-light);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;margin-bottom:18px;
+  }
+  .support-card h3{font-size:17px;margin-bottom:8px;}
+  .support-card p{font-size:14px;color:var(--muted);}
+
+  /* Process */
+  .process{background:var(--teal-bg);}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .process-step{padding:0 20px;position:relative;}
+  .process-step:not(:last-child)::after{
+    content:'';position:absolute;top:24px;right:-10px;width:20px;height:1px;
+    background:var(--border);
+    display:none;
+  }
+  @media(min-width:900px){
+    .process-step:not(:last-child)::after{display:block;}
+  }
+  .step-num{
+    font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;
+    color:var(--teal);border:1.5px solid var(--teal);
+    width:36px;height:36px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:18px;background:var(--white);
+  }
+  .process-step h3{font-size:17px;margin-bottom:8px;}
+  .process-step p{font-size:14px;color:var(--muted);}
+
+  /* Proof / dark stats */
+  .proof{background:var(--navy);color:#fff;}
+  .proof .section-head h2{color:#fff;}
+  .proof .section-head p{color:#A9C8D4;}
+  .proof .section-eyebrow{color:var(--teal);}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .proof-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:14px;padding:28px 22px;
+  }
+  .proof-card .value{font-size:36px;font-weight:800;font-family:'Manrope',sans-serif;color:var(--teal);}
+  .proof-card .label{font-size:14px;color:#A9C8D4;margin-top:8px;}
+
+  /* Testimonials */
+  .testimonial-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .testimonial-card{
+    background:var(--white);border:1px solid var(--border);
+    border-radius:16px;padding:32px;
+  }
+  .testimonial-card .quote{font-size:16px;color:var(--ink);margin-bottom:24px;line-height:1.7;}
+  .testimonial-person{display:flex;align-items:center;gap:14px;}
+  .avatar{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--teal-light);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-family:'Manrope',sans-serif;font-size:16px;flex-shrink:0;
+  }
+  .testimonial-person .name{font-weight:700;font-size:15px;color:var(--navy);}
+  .testimonial-person .role{font-size:13px;color:var(--muted);}
+  .testimonial-badge{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:700;color:var(--teal);
+    margin-top:14px;
+  }
+
+  /* Closing CTA */
+  .closing{
+    background:linear-gradient(135deg, var(--navy-soft) 0%, var(--navy) 100%);
+    color:#fff;text-align:center;border-radius:24px;
+    margin:0 32px;padding:64px 32px;
+    max-width:1116px;margin:0 auto;
+  }
+  .closing h2{color:#fff;font-size:32px;margin-bottom:14px;}
+  .closing p{color:#CFE3EA;font-size:16px;max-width:520px;margin:0 auto 32px;}
+  .closing-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .closing .btn-outline{border-color:#fff;color:#fff;}
+  .closing .btn-outline:hover{background:#fff;color:var(--navy);}
+  .closing .btn-primary{background:var(--amber);}
+  .closing .btn-primary:hover{background:#fff;color:var(--navy);}
+
+  /* Footer Modifications */
+  footer{background:var(--navy);color:#A9C8D4;padding:64px 0 32px;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;
+    padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  /* Keeps the SVG visible and matching color themes on dark footer */
+  .footer-brand-container .brand-logo svg {
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.15));
+  }
+  .footer-tagline{font-size:14px;max-width:260px;}
+  .footer-col h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:16px;font-family:'Inter',sans-serif;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .footer-col a{font-size:14px;color:#A9C8D4;transition:color .15s ease;}
+  .footer-col a:hover, .footer-col a:focus-visible{color:#fff;}
+  .footer-bottom{
+    display:flex;justify-content:space-between;align-items:center;
+    padding-top:24px;font-size:13px;color:#7F9DAB;flex-wrap:wrap;gap:16px;
+  }
+  .footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+  .footer-bottom-links a{color:#7F9DAB;}
+  .footer-bottom-links a:hover{color:#fff;}
+
+  /* Cookie banner */
+  .cookie-banner{
+    position:fixed;bottom:0;left:0;right:0;z-index:300;
+    background:var(--white);border-top:1px solid var(--border);
+    box-shadow:0 -8px 24px rgba(22,49,63,0.08);
+    padding:20px 32px;
+  }
+  .cookie-inner{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  }
+  .cookie-inner p{font-size:14px;color:var(--muted);max-width:560px;}
+  .cookie-inner a{color:var(--teal);font-weight:600;}
+  .cookie-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .cookie-actions .btn{padding:10px 18px;font-size:14px;}
+
+  /* Responsive */
+  @media(max-width:980px){
+    .nav-links{display:none;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .support-grid, .proof-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:repeat(2,1fr);gap:32px 20px;}
+    .testimonial-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+    .float-stat{display:none;}
+    .closing{margin:0 16px;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px;}
+    .support-grid, .proof-grid, .footer-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:30px;}
+    section{padding:56px 0;}
+    .nav{padding:12px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="brand-logo" aria-label="RecruiTrain home">
+      <!-- High Fidelity Reconstructed SVG Logo from image_94b641.png -->
+      <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+        <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+        <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+        <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+        <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+        <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#16313F" letter-spacing="-1">Recrui</text>
+        <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+        <path d="M260 23L272 34L302 14" stroke="#16313F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+        <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#3E7488" letter-spacing="2">Skill • Select • Succeed</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="about.html">About us</a>
+      <a href="employers.html">Employers</a>
+      <a href="seekers.html">Job seekers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="lang-toggle" aria-label="Switch to German">DE</button>
+      <a href="contact.html" class="btn btn-primary">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Proof-based recruitment</div>
+        <h1>Global skilled talent, <span class="accent">verified</span> before the journey begins.</h1>
+        <p class="hero-sub">We connect qualified healthcare, trade, and IT professionals with verified employers across Europe through clear steps, accountable service, and real support from start to placement.</p>
+        <div class="hero-ctas">
+          <a href="seekers.html" class="btn btn-primary">Find your opportunity</a>
+          <a href="employers.html" class="btn btn-outline">Hire skilled talent</a>
+        </div>
+        <div class="hero-trust">
+          <div><strong>5</strong>Industry sectors covered</div>
+          <div><strong>2</strong>Languages, full bilingual support</div>
+          <div><strong>100%</strong>Verified opportunities</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-card">
+          <div class="photo-placeholder">
+            <i class="ti ti-photo" aria-hidden="true"></i>
+            <p>Photo placeholder: skilled professional (healthcare, trade, or IT) on assignment in Europe</p>
+          </div>
+          <div class="verify-badge">
+            <div class="icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <div>
+              <div class="label">Status</div>
+              <div class="value">Verified candidate</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-stat">
+          <div class="value">EU-wide</div>
+          <div class="label">Employer network</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE SUPPORT -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Who we support</div>
+        <h2>Built for healthcare, trades, and IT &mdash; on both sides of the hire.</h2>
+        <p>RecruiTrain serves skilled professionals seeking international careers and the employers who need them, with a process designed around proof, clarity, and accountability.</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-stethoscope" aria-hidden="true"></i></div>
+          <h3>Healthcare professionals</h3>
+          <p>Nurses, physiotherapists, MTA professionals, doctors, and dentists.</p>
+        </div>
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+          <h3>Technical &amp; industrial talent</h3>
+          <p>Mechatronics specialists, electricians, SHK professionals, carpenters, and skilled trades.</p>
+        </div>
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-code" aria-hidden="true"></i></div>
+          <h3>IT professionals</h3>
+          <p>Software, systems, support, infrastructure, and digital roles.</p>
+        </div>
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-building" aria-hidden="true"></i></div>
+          <h3>Employers</h3>
+          <p>Healthcare organizations, hospitals, clinics, industrial companies, trade businesses, and IT employers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">How it works</div>
+        <h2>A clear path from profile to placement.</h2>
+        <p>Every step is visible before the journey begins &mdash; for candidates and employers alike.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h3>Profile review</h3>
+          <p>We review your profile, qualifications, and career goals against verified opportunities.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h3>Eligibility check</h3>
+          <p>We confirm requirements, language needs, and relocation readiness up front &mdash; no surprises later.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h3>Employer connection</h3>
+          <p>We match you with verified employers actively hiring for your role and location.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h3>Onboarding support</h3>
+          <p>We guide you through preparation, documentation, and the move itself with real support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Why choose RecruiTrain</div>
+        <h2>Recruitment built on proof, not promises.</h2>
+        <p>For employers, this means a faster, qualified pipeline. For candidates, it means safety, clarity, and confidence at every step.</p>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="value">Verified</div>
+          <div class="label">Opportunities checked before candidates invest time, money, or trust</div>
+        </div>
+        <div class="proof-card">
+          <div class="value">Clear</div>
+          <div class="label">Process visibility from eligibility check to onboarding</div>
+        </div>
+        <div class="proof-card">
+          <div class="value">Affordable</div>
+          <div class="label">Practical service cost without hidden confusion or delays</div>
+        </div>
+        <div class="proof-card">
+          <div class="value">Human</div>
+          <div class="label">Real guidance for workers and employers at every step</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">What people say</div>
+        <h2>Trusted by skilled professionals and employers.</h2>
+        <p>Placeholder testimonials &mdash; to be replaced with verified quotes and consent-approved photos before launch.</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="quote">"The process was clear from the first conversation. I knew exactly what was required, what to expect, and who to contact at each stage of moving for my new role."</p>
+          <div class="testimonial-person">
+            <div class="avatar">MN</div>
+            <div>
+              <div class="name">Placeholder name, Nurse</div>
+              <div class="role">Relocated to Germany &middot; Healthcare</div>
+            </div>
+          </div>
+          <div class="testimonial-badge"><i class="ti ti-check" aria-hidden="true"></i> Verified placement</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="quote">"We needed qualified electricians within a realistic timeframe. RecruiTrain pre-screened candidates against our exact requirements, which saved our team weeks of review."</p>
+          <div class="testimonial-person">
+            <div class="avatar">HR</div>
+            <div>
+              <div class="name">Placeholder name, HR Lead</div>
+              <div class="role">Industrial employer &middot; Germany</div>
+            </div>
+          </div>
+          <div class="testimonial-badge"><i class="ti ti-check" aria-hidden="true"></i> Verified employer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section>
+    <div class="closing">
+      <h2>Move forward with proof, clarity, and accountability.</h2>
+      <p>Whether you're building a career abroad or building a stronger team, RecruiTrain helps you take the next clear step.</p>
+      <div class="closing-ctas">
+        <a href="seekers.html" class="btn btn-primary">Share your profile</a>
+        <a href="employers.html" class="btn btn-outline">Tell us your hiring need</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-container">
+        <a href="index.html" class="brand-logo" aria-label="RecruiTrain home">
+          <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+            <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+            <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+            <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+            <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+            <!-- Swapped dark navy text to White for contrast rules on dark footer -->
+            <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="-1">Recrui</text>
+            <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+            <path d="M260 23L272 34L302 14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+            <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#A9C8D4" letter-spacing="2">Skill • Select • Succeed</text>
+          </svg>
+        </a>
+        <p class="footer-tagline">Proof-based recruitment for skilled talent and trusted employers.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="employers.html">Employers</a></li>
+          <li><a href="seekers.html">Job seekers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <ul>
+          <li><a href="#">Healthcare</a></li>
+          <li><a href="#">Industry &amp; trades</a></li>
+          <li><a href="#">IT</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:info@recruitrain.example">info@recruitrain.example</a></li>
+          <li><a href="#">[Phone / WhatsApp]</a></li>
+          <li><a href="#">[Office address]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 RecruiTrain. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="#" id="cookie-settings-link">Cookie settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-inner">
+    <p>We use cookies to operate this site and, with your consent, to analyze traffic. You can accept, reject non-essential cookies, or manage preferences. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-outline" id="cookie-manage">Manage preferences</button>
+      <button class="btn btn-outline" id="cookie-reject">Reject non-essential</button>
+      <button class="btn btn-primary" id="cookie-accept">Accept all</button>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.1.0/iconfont/tabler-icons.min.css">
+<script>
+  (function(){
+    var banner = document.getElementById('cookie-banner');
+    var settingsLink = document.getElementById('cookie-settings-link');
+    var consent = null;
+    try { consent = localStorage.getItem('rt_cookie_consent'); } catch(e) {}
+    if(consent){ banner.style.display = 'none'; }
+    function setConsent(val){
+      try { localStorage.setItem('rt_cookie_consent', val); } catch(e) {}
+      banner.style.display = 'none';
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function(){ setConsent('all'); });
+    document.getElementById('cookie-reject').addEventListener('click', function(){ setConsent('essential'); });
+    document.getElementById('cookie-manage').addEventListener('click', function(){
+      alert('Cookie preference center placeholder - integrate a full consent management platform (e.g. Cookiebot, Usercentrics) before launch.');
+    });
+    settingsLink.addEventListener('click', function(e){
+      e.preventDefault();
+      banner.style.display = 'block';
+    });
+  })();
+</script>
+</body>
+</html>

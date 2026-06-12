@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RecruiTrain | Proof-based recruitment for skilled talent and trusted employers</title>
+<meta name="description" content="RecruiTrain connects skilled healthcare, trade, and IT professionals with verified employers across Europe through a clear, accountable recruitment process.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16313F;
+    --navy-soft:#1B4965;
+    --teal:#4FA8C0;
+    --teal-light:#EAF5F8;
+    --teal-bg:#F3FAFB;
+    --amber:#E8943C;
+    --amber-light:#FCEFE0;
+    --ink:#16313F;
+    --muted:#5C7480;
+    --border:#DCE9ED;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* Skip link for accessibility */
+  .skip-link{
+    position:absolute;left:-9999px;top:0;
+    background:var(--navy);color:#fff;padding:10px 18px;z-index:200;
+  }
+  .skip-link:focus{left:16px;top:16px;}
+
+  /* Header Styles */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;}
+  .brand-logo {
+    display:flex;
+    align-items:center;
+    height:46px;
+  }
+  .brand-logo svg {
+    height:100%;
+    width:auto;
+  }
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{
+    font-size:15px;font-weight:600;color:var(--navy-soft);
+    transition:color .15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--teal);}
+  .nav-actions{display:flex;gap:14px;align-items:center;}
+  
+  /* Language Toggle Engine Interface styling */
+  .lang-toggle{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size:13px;
+    font-weight:600;
+    color:var(--muted);
+    border:1px solid var(--border);
+    border-radius:6px;
+    padding:6px 12px;
+    background:var(--white);
+    cursor:pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-toggle:hover{border-color:var(--teal);color:var(--teal);}
+  .lang-toggle svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.3s ease;
+  }
+  .lang-toggle:hover svg {
+    transform: rotate(180deg);
+  }
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'Inter',sans-serif;font-weight:600;font-size:15px;
+    padding:13px 26px;border-radius:8px;
+    border:1.5px solid transparent;cursor:pointer;
+    transition:transform .12s ease, background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .btn:active{transform:scale(0.98);}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover, .btn-primary:focus-visible{background:var(--teal);}
+  .btn-outline{background:transparent;color:var(--navy);border-color:var(--navy);}
+  .btn-outline:hover, .btn-outline:focus-visible{background:var(--navy);color:#fff;}
+  .btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px;}
+
+  /* Hero Layout */
+  .hero{
+    background:var(--teal-bg);
+    padding:64px 0 0;
+    overflow:hidden;
+  }
+  .hero-inner{
+    display:grid;grid-template-columns:1.1fr 1fr;gap:56px;
+    align-items:center;
+    padding-bottom:64px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;color:var(--teal);
+    text-transform:uppercase;letter-spacing:0.08em;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);}
+  .hero h1{font-size:48px;line-height:1.12;margin-bottom:20px;}
+  .hero h1 .accent{color:var(--teal);}
+  .hero-sub{font-size:17px;color:var(--muted);max-width:480px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-trust{display:flex;gap:32px;flex-wrap:wrap;}
+  .hero-trust div{font-size:14px;color:var(--muted);}
+  .hero-trust strong{display:block;font-family:'Manrope',sans-serif;font-size:26px;font-weight:800;color:var(--navy);}
+
+  /* Hero visual components */
+  .hero-visual{position:relative;}
+  .photo-card{
+    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-soft) 100%);
+    border-radius:20px;
+    aspect-ratio:4/5;
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    overflow:hidden;
+    border:1px solid var(--border);
+  }
+  .verify-badge{
+    position:absolute;bottom:24px;left:24px;
+    background:var(--white);border-radius:14px;
+    padding:14px 18px;
+    display:flex;align-items:center;gap:12px;
+    border:1px solid var(--border);
+    box-shadow:0 8px 24px rgba(22,49,63,0.08);
+  }
+  .verify-badge .icon{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--amber-light);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--amber);font-size:20px;flex-shrink:0;
+  }
+  .verify-badge .label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.05em;}
+  .verify-badge .value{font-size:16px;font-weight:800;font-family:'Manrope',sans-serif;color:var(--navy);}
+  .float-stat{
+    position:absolute;top:28px;right:-18px;
+    background:var(--navy);color:#fff;
+    border-radius:14px;padding:16px 20px;
+    box-shadow:0 8px 24px rgba(22,49,63,0.18);
+  }
+  .float-stat .value{font-size:24px;font-weight:800;font-family:'Manrope',sans-serif;}
+  .float-stat .label{font-size:12px;color:#A9C8D4;margin-top:2px;}
+
+  /* Infinite Logo Marquee Track Styling */
+  .company-showcase { 
+    background: var(--teal-bg); 
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); 
+    padding: 36px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .marquee-wrapper {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 72px;
+    flex-shrink: 0;
+    min-width: 100%;
+    animation: marquee-loop 35s linear infinite;
+  }
+  .logo-item {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: -0.03em;
+    opacity: 0.55;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    transition: opacity 0.2s ease;
+  }
+  .logo-item:hover { opacity: 1; }
+  .logo-sublabel {
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--teal);
+    letter-spacing: 0.15em;
+    font-weight: 600;
+    margin-top: 24px;
+  }
+
+  @keyframes marquee-loop {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Professional Staggered Compact Zig-Zag Ladder Layout */
+  .zigzag-container { display: flex; flex-direction: column; gap: 72px; margin-top: 40px; }
+  .zigzag-row { display: flex; align-items: center; gap: 48px; }
+  .zigzag-row:nth-child(even) { flex-direction: row-reverse; }
+  .zigzag-visual { 
+    flex: 0 0 160px;
+    height: 100px;
+    background: var(--teal-bg); 
+    border-radius: 12px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    border: 1px solid var(--border); 
+    overflow: hidden; 
+  }
+  .zigzag-visual svg {
+    width: 36px;
+    height: 36px;
+  }
+  .zigzag-text { flex: 1; }
+  .zigzag-text .quote-icon { font-size: 36px; color: var(--teal); opacity: 0.25; line-height: 1; margin-bottom: -6px; }
+  .zigzag-text blockquote { font-size: 16px; font-weight: 500; color: var(--navy); margin-bottom: 8px; line-height: 1.6; }
+  .zigzag-text .author { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: 15px; color: var(--navy-soft); }
+  .zigzag-text .desc { font-size: 13px; color: var(--muted); }
+
+  /* Sections general spacing */
+  section{padding:88px 0;}
+  .section-head{max-width:620px;margin-bottom:48px;}
+  .section-eyebrow{
+    font-size:13px;font-weight:700;color:var(--teal);
+    text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;
+  }
+  .section-head h2{font-size:34px;line-height:1.2;margin-bottom:14px;}
+  .section-head p{color:var(--muted);font-size:16px;}
+  .support-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .support-card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:28px 24px;transition:border-color .2s ease, transform .2s ease;}
+  .support-card:hover{border-color:var(--teal);transform:translateY(-4px);}
+  .support-card .icon{width:48px;height:48px;border-radius:12px;background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;}
+  .support-card h3{font-size:17px;margin-bottom:8px;}
+  .support-card p{font-size:14px;color:var(--muted);}
+  
+  /* Process section configurations */
+  .process{background:var(--teal-bg);}
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+  .process-step{padding:0 20px;position:relative;}
+  .process-step:not(:last-child)::after{content:'';position:absolute;top:24px;right:-10px;width:20px;height:1px;background:var(--border);display:none;}
+  @media(min-width:900px){.process-step:not(:last-child)::after{display:block;}}
+  .step-num{font-family:'Manrope',sans-serif;font-size:14px;font-weight:800;color:var(--teal);border:1.5px solid var(--teal);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:var(--white);}
+  .process-step h3{font-size:17px;margin-bottom:8px;}
+  .process-step p{font-size:14px;color:var(--muted);}
+
+  .proof{background:var(--navy);color:#fff;}
+  .proof .section-head h2{color:#fff;}
+  .proof .section-head p{color:#A9C8D4;}
+  .proof .section-eyebrow{color:var(--teal);}
+  .proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .proof-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:28px 22px;}
+  .proof-card .value{font-size:36px;font-weight:800;font-family:'Manrope',sans-serif;color:var(--teal);}
+  .proof-card .label{font-size:14px;color:#A9C8D4;margin-top:8px;}
+  
+  /* Premium Balanced Centered Closing CTA Section Layout */
+  .closing-section {
+    background: linear-gradient(180deg, var(--white) 0%, var(--teal-bg) 100%);
+    padding: 100px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .closing-content {
+    max-width: 760px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .closing-section h2 {
+    font-size: 38px;
+    line-height: 1.2;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .closing-section p {
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+  }
+  .closing-actions-container {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .closing-actions-container .btn {
+    padding: 14px 32px;
+    font-size: 16px;
+  }
+
+  /* Expanded Footer */
+  footer{background:var(--navy);color:#A9C8D4;padding:80px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.5fr repeat(4, 1fr);gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .footer-brand-container {display: flex;flex-direction: column;gap: 20px;}
+  .footer-tagline{font-size:14px;max-width:260px;line-height:1.5;color:#7F9DAB;}
+  .footer-col h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:20px;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.05em;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{font-size:14px;color:#A9C8D4;transition:color .15s ease;}
+  .footer-col a:hover, .footer-col a:focus-visible{color:#fff;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;font-size:13px;color:#7F9DAB;flex-wrap:wrap;gap:16px;}
+  .footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+  .footer-bottom-links a{color:#7F9DAB;transition:color .15s ease;}
+  .footer-bottom-links a:hover{color:#fff;}
+  .cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:300;background:var(--white);border-top:1px solid var(--border);box-shadow:0 -8px 24px rgba(22,49,63,0.08);padding:20px 32px;}
+  .cookie-inner{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+  .cookie-inner p{font-size:14px;color:var(--muted);max-width:560px;}
+  .cookie-inner a{color:var(--teal);font-weight:600;}
+  .cookie-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .cookie-actions .btn{padding:10px 18px;font-size:14px;}
+
+  /* Responsive Adjustments */
+  @media(max-width:1024px){
+    .footer-grid{grid-template-columns:1fr 1fr;gap:48px 32px;}
+    .footer-brand-container {grid-column: span 2;}
+  }
+  @media(max-width:980px){
+    .nav-links{display:none;}
+    .hero-inner{grid-template-columns:1fr;}
+    .hero h1{font-size:36px;}
+    .support-grid, .proof-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:repeat(2,1fr);gap:32px 20px;}
+    .zigzag-row, .zigzag-row:nth-child(even) { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .zigzag-visual { flex: 0 0 auto; width: 100%; max-width: 160px; }
+    .float-stat{display:none;}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px;}
+    .support-grid, .proof-grid, .footer-grid{grid-template-columns:1fr;}
+    .footer-brand-container { grid-column: span 1; }
+    .hero h1{font-size:30px;}
+    section{padding:56px 0;}
+    .nav{padding:12px 20px;}
+    .closing-section h2 { font-size: 28px; }
+    .closing-actions-container .btn { width: 100%; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="brand-logo" aria-label="RecruiTrain home">
+      <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+        <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+        <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+        <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+        <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+        <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#16313F" letter-spacing="-1">Recrui</text>
+        <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+        <path d="M260 23L272 34L302 14" stroke="#16313F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+        <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#3E7488" letter-spacing="2">Skill • Select • Succeed</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="about.html" data-en="About us" data-de="Über uns">About us</a>
+      <a href="employers.html" data-en="Employers" data-de="Arbeitgeber">Employers</a>
+      <a href="seekers.html" data-en="Job seekers" data-de="Bewerber">Job seekers</a>
+      <a href="contact.html" data-en="Contact" data-de="Kontakt">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <!-- Active Bi-Directional Functional Language Toggle Element Matrix -->
+      <button class="lang-toggle" id="global-lang-trigger" aria-label="Switch Language">
+        <span id="lang-label">DE</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+      </button>
+      <a href="contact.html" class="btn btn-primary" id="nav-cta-btn" data-en="Get started" data-de="Jetzt starten">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> <span data-en="Proof-based recruitment" data-de="Nachweisbasierte Rekrutierung">Proof-based recruitment</span></div>
+        <h1 id="hero-main-title" data-en="Global skilled talent, <span class='accent'>verified</span> before the journey begins." data-de="Globale Fachkräfte, vor Beginn der Reise <span class='accent'>verifiziert</span>.">Global skilled talent, <span class="accent">verified</span> before the journey begins.</h1>
+        <p class="hero-sub" id="hero-subheading" data-en="We connect qualified healthcare, trade, and IT professionals with verified employers across Europe through clear steps, accountable service, and real support from start to placement." data-de="Wir verbinden qualifizierte Fachkräfte aus den Bereichen Gesundheit, Handwerk und IT mit verifizierten Arbeitgebern in ganz Europa – durch transparente Schritte, verlässlichen Service und echte Unterstützung von Anfang an.">We connect qualified healthcare, trade, and IT professionals with verified employers across Europe through clear steps, accountable service, and real support from start to placement.</p>
+        <div class="hero-ctas">
+          <a href="seekers.html" class="btn btn-primary" id="hero-cta-1" data-en="Find your opportunity" data-de="Offene Stellen finden">Find your opportunity</a>
+          <a href="employers.html" class="btn btn-outline" id="hero-cta-2" data-en="Hire skilled talent" data-de="Fachkräfte einstellen">Hire skilled talent</a>
+        </div>
+        <div class="hero-trust" id="hero-trust-row">
+          <div data-en="<strong>5</strong>Industry sectors covered" data-de="<strong>5</strong>Abgedeckte Branchen"><strong>5</strong>Industry sectors covered</div>
+          <div data-en="<strong>2</strong>Languages, full bilingual support" data-de="<strong>2</strong>Sprachen, zweisprachiger Support"><strong>2</strong>Languages, full bilingual support</div>
+          <div data-en="<strong>100%</strong>Verified opportunities" data-de="<strong>100%</strong>Verifizierte Stellen"><strong>100%</strong>Verified opportunities</div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo-card">
+          <svg viewBox="0 0 200 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 80%; height: auto; opacity: 0.85;">
+            <circle cx="100" cy="110" r="70" stroke="#4FA8C0" stroke-width="1" stroke-dasharray="4 4" opacity="0.4"/>
+            <circle cx="100" cy="110" r="45" stroke="#4FA8C0" stroke-width="1" opacity="0.2"/>
+            <g transform="translate(100, 45)">
+              <circle cx="0" cy="0" r="22" fill="#16313F" stroke="#4FA8C0" stroke-width="2"/>
+              <path d="M-8 -4H8M-8 1H8M-4 6H4" stroke="#4FA8C0" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="0" cy="-10" r="2" fill="#E8943C"/>
+            </g>
+            <g transform="translate(45, 140)">
+              <circle cx="0" cy="0" r="22" fill="#16313F" stroke="#4FA8C0" stroke-width="2"/>
+              <path d="M-8 0H8M0 -8V8" stroke="#4FA8C0" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(155, 140)">
+              <circle cx="0" cy="0" r="22" fill="#16313F" stroke="#4FA8C0" stroke-width="2"/>
+              <path d="M-6 -6L6 6M6 -6L-6 6" stroke="#4FA8C0" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="4" fill="#E8943C"/>
+            </g>
+            <path d="M100 67V95M63 128L85 118M137 128L115 118" stroke="#4FA8C0" stroke-width="1.5" opacity="0.6"/>
+            <circle cx="100" cy="110" r="10" fill="#E8943C"/>
+            <path d="M97 110L99 113L103 107" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="verify-badge">
+            <div class="icon"><i class="ti ti-check" aria-hidden="true"></i></div>
+            <div>
+              <div class="label" data-en="Status" data-de="Status">Status</div>
+              <div class="value" data-en="Verified candidate" data-de="Kandidat verifiziert">Verified candidate</div>
+            </div>
+          </div>
+        </div>
+        <div class="float-stat">
+          <div class="value">EU-wide</div>
+          <div class="label" data-en="Employer network" data-de="Arbeitgebernetzwerk">Employer network</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATED ENTERPRISE MARQUEE TRACK SECTION -->
+  <section class="company-showcase">
+    <div class="marquee-wrapper">
+      <div class="marquee-track">
+        <div class="logo-item">SONY</div>
+        <div class="logo-item" style="font-style: italic;">aramco</div>
+        <div class="logo-item">Dolby</div>
+        <div class="logo-item" style="font-weight: 500;">accenture</div>
+        <div class="logo-item">amazon</div>
+        <div class="logo-item" style="letter-spacing: 0.05em;">ESSOR</div>
+        <div class="logo-item">40AU</div>
+        <div class="logo-item">HYPERSONICA</div>
+        <div class="logo-item">ssi</div>
+        <div class="logo-item">ruby labs</div>
+        <div class="logo-item">DATUM</div>
+        <div class="logo-item">power</div>
+        <!-- Duplicated Buffer for Infinite Continuity loop -->
+        <div class="logo-item">SONY</div>
+        <div class="logo-item" style="font-style: italic;">aramco</div>
+        <div class="logo-item">Dolby</div>
+        <div class="logo-item" style="font-weight: 500;">accenture</div>
+        <div class="logo-item">amazon</div>
+        <div class="logo-item" style="letter-spacing: 0.05em;">ESSOR</div>
+        <div class="logo-item">40AU</div>
+        <div class="logo-item">HYPERSONICA</div>
+        <div class="logo-item">ssi</div>
+        <div class="logo-item">ruby labs</div>
+        <div class="logo-item">DATUM</div>
+        <div class="logo-item">power</div>
+      </div>
+    </div>
+    <div class="logo-sublabel" data-en="Companies Hiring Professionals From Our Platform" data-de="Unternehmen, die Fachkräfte über unsere Plattform einstellen">Companies Hiring Professionals From Our Platform</div>
+  </section>
+
+  <!-- WHO WE SUPPORT -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow" data-en="Who we support" data-de="Wen wir unterstützen">Who we support</div>
+        <h2 data-en="Built for healthcare, trades, and IT &mdash; on both sides of the hire." data-de="Entwickelt für das Gesundheitswesen, das Handwerk und die IT – für beide Seiten.">Built for healthcare, trades, and IT &mdash; on both sides of the hire.</h2>
+        <p data-en="RecruiTrain serves skilled professionals seeking international careers and the employers who need them, with a process designed around proof, clarity, and accountability." data-de="RecruiTrain unterstützt Fachkräfte bei ihrer internationalen Karriere und Arbeitgeber bei der passenden Besetzung – mit einem Prozess, der auf Nachweisen, Klarheit und Verbindlichkeit basiert.">RecruiTrain serves skilled professionals seeking international careers and the employers who need them, with a process designed around proof, clarity, and accountability.</p>
+      </div>
+      <div class="support-grid">
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-stethoscope" aria-hidden="true"></i></div>
+          <h3 data-en="Healthcare professionals" data-de="Medizinische Fachkräfte">Healthcare professionals</h3>
+          <p data-en="Nurses, physiotherapists, MTA professionals, doctors, and dentists." data-de="Pflegekräfte, Physiotherapeuten, MTA, Ärzte und Zahnärzte.">Nurses, physiotherapists, MTA professionals, doctors, and dentists.</p>
+        </div>
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-bolt" aria-hidden="true"></i></div>
+          <h3 data-en="Technical &amp; industrial talent" data-de="Technische &amp; handwerkliche Berufe">Technical &amp; industrial talent</h3>
+          <p data-en="Mechatronics specialists, electricians, SHK professionals, carpenters, and skilled trades." data-de="Mechatroniker, Elektriker, SHK-Fachkräfte, Zimmerleute und Handwerker.">Mechatronics specialists, electricians, SHK professionals, carpenters, and skilled trades.</p>
+        </div>
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-code" aria-hidden="true"></i></div>
+          <h3 data-en="IT professionals" data-de="IT-Spezialisten">IT professionals</h3>
+          <p data-en="Software, systems, support, infrastructure, and digital roles." data-de="Softwareentwickler, Systemadministratoren, Support- und Infrastruktur-Spezialisten.">Software, systems, support, infrastructure, and digital roles.</p>
+        </div>
+        <div class="support-card">
+          <div class="icon"><i class="ti ti-building" aria-hidden="true"></i></div>
+          <h3 data-en="Employers" data-de="Arbeitgeber">Employers</h3>
+          <p data-en="Healthcare organizations, hospitals, clinics, industrial companies, trade businesses, and IT employers." data-de="Gesundheitseinrichtungen, Krankenhäuser, Kliniken, Industrie- und Handwerksbetriebe sowie IT-Unternehmen.">Healthcare organizations, hospitals, clinics, industrial companies, trade businesses, and IT employers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPTIMIZED COMPACT ZIG-ZAG LADDER -->
+  <section style="background: var(--white); border-top: 1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow" data-en="Success Streams" data-de="Erfolgsgeschichten">Success Streams</div>
+        <h2 data-en="Verified Placements Ladder" data-de="Verifizierte Vermittlungen">Verified Placements Ladder</h2>
+        <p data-en="Read transparent, accountability-tracked reports from operational centers and candidates who configured their recognition profiles with our experts." data-de="Lesen Sie transparente Berichte von Unternehmen und Kandidaten, die ihren Anerkennungsprozess erfolgreich durchlaufen haben.">Read transparent, accountability-tracked reports from operational centers and candidates who configured their recognition profiles with our experts.</p>
+      </div>
+      
+      <div class="zigzag-container">
+        <!-- Tier 1 -->
+        <div class="zigzag-row">
+          <div class="zigzag-visual">
+             <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 21V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16M9 9h6M9 13h6M9 17h6"/></svg>
+          </div>
+          <div class="zigzag-text">
+            <div class="quote-icon">“</div>
+            <blockquote style="font-family: 'Manrope', sans-serif;">The qualification equivalency processing tracking dashboard minimized our operational timeline by months. We received verified clinical records ready for compliance check before interview parameters were initialised.</blockquote>
+            <div class="author">Dr. Alexander Vlk</div>
+            <div class="desc" data-en="Director of HR • Asklepios Clinical Networks" data-de="Personalleiter • Asklepios Kliniken">Director of HR • Asklepios Clinical Networks</div>
+          </div>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="zigzag-row">
+          <div class="zigzag-visual">
+             <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="zigzag-text">
+            <div class="quote-icon">“</div>
+            <blockquote style="font-family: 'Manrope', sans-serif;">Relocating under regulated structures can be highly complex. RecruiTrain mapped my precise trade profile credentials down to municipal requirements, guaranteeing zero gaps inside my employment contract phase.</blockquote>
+            <div class="author">Amara Okafor</div>
+            <div class="desc" data-en="Mechatronics Specialist • Placed in Stuttgart, Germany" data-de="Mechatronikerin • Vermittelt nach Stuttgart">Mechatronics Specialist • Placed in Stuttgart, Germany</div>
+          </div>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="zigzag-row">
+          <div class="zigzag-visual">
+             <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6L2 12l6 6"/></svg>
+          </div>
+          <div class="zigzag-text">
+            <div class="quote-icon">“</div>
+            <blockquote style="font-family: 'Manrope', sans-serif;">Sourcing backend engineering talent from outside the EU usually presents massive fast-track validation delays. Their tech team reviewed candidate code structures up front, saving our engineering managers dozens of interview cycles.</blockquote>
+            <div class="author">Ingrid Neumann</div>
+            <div class="desc" data-en="VP of Engineering • Ruby Labs Berlin" data-de="Technische Leitung • Ruby Labs Berlin">VP of Engineering • Ruby Labs Berlin</div>
+          </div>
+        </div>
+
+        <!-- Tier 4 -->
+        <div class="zigzag-row">
+          <div class="zigzag-visual">
+             <svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div class="zigzag-text">
+            <div class="quote-icon">“</div>
+            <blockquote style="font-family: 'Manrope', sans-serif;">The bilingual support team guided me through the intensive Defizitbescheid deficit calculation phase step by step. I arrived in Munich with a clear roadmap toward full recognition, which kept me safe from unstable labor contracts.</blockquote>
+            <div class="author">Linus Fernando</div>
+            <div class="desc" data-en="Anesthesia Care Intensive Specialist • Placed in Munich" data-de="Fachkrankenpfleger für Intensivpflege • Vermittelt nach München">Anesthesia Care Intensive Specialist • Placed in Munich</div>
+          </div>
+        </div>
+
+        <!-- Tier 5 -->
+        <div class="zigzag-row">
+          <div class="zigzag-visual">
+             <svg viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>
+          </div>
+          <div class="zigzag-text">
+            <div class="quote-icon">“</div>
+            <blockquote style="font-family: 'Manrope', sans-serif;">Predictability is the primary factor we track when bringing structural trade staff onto infrastructure assignments. RecruiTrain's milestone-based verification pipeline delivered exactly what our project managers required.</blockquote>
+            <div class="author">Dieter Brandt</div>
+            <div class="desc" data-en="Operations Lead • Brandt Industrial Infrastructure Group" data-de="Betriebsleitung • Brandt Industrie-Infrastruktur Gruppe">Operations Lead • Brandt Industrial Infrastructure Group</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow" data-en="How it works" data-de="Ablauf">How it works</div>
+        <h2 data-en="A clear path from profile to placement." data-de="Ein klarer Weg vom Profil zur Vermittlung.">A clear path from profile to placement.</h2>
+        <p data-en="Every step is visible before the journey begins &mdash; for candidates and employers alike." data-de="Jeder Schritt ist sichtbar, bevor die Reise beginnt – für Bewerber und Arbeitgeber gleichermaßen.">Every step is visible before the journey begins &mdash; for candidates and employers alike.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <h3 data-en="Profile review" data-de="Profilprüfung">Profile review</h3>
+          <p data-en="We review your profile, qualifications, and career goals against verified opportunities." data-de="Wir prüfen Ihr Profil, Ihre Qualifikationen und Karriereziele im Abgleich mit verifizierten Stellen.">We review your profile, qualifications, and career goals against verified opportunities.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <h3 data-en="Eligibility check" data-de="Eignungsprüfung">Eligibility check</h3>
+          <p data-en="We confirm requirements, language needs, and relocation readiness up front &mdash; no surprises later." data-de="Wir klären Anforderungen, Sprachkenntnisse und Umzugsbereitschaft im Vorfeld – ohne spätere Überraschungen.">We confirm requirements, language needs, and relocation readiness up front &mdash; no surprises later.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <h3 data-en="Employer connection" data-de="Arbeitgeber-Kontakt">Employer connection</h3>
+          <p data-en="We match you with verified employers actively hiring for your role and location." data-de="Wir bringen Sie mit verifizierten Arbeitgebern zusammen, die aktiv für Ihre Rolle und Ihren Standort suchen.">We match you with verified employers actively hiring for your role and location.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <h3 data-en="Onboarding support" data-de="Onboarding-Support">Onboarding support</h3>
+          <p data-en="We guide you through preparation, documentation, and the move itself with real support." data-de="Wir begleiten Sie durch die Vorbereitung, Dokumentation und den eigentlichen Umzug mit echter Unterstützung.">We guide you through preparation, documentation, and the move itself with real support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="proof">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="section-eyebrow">Why choose RecruiTrain</div>
+        <h2>Recruitment built on proof, not promises.</h2>
+        <p>For employers, this means a faster, qualified pipeline. For candidates, it means safety, clarity, and confidence at every step.</p>
+      </div>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="value">Verified</div>
+          <div class="label">Opportunities checked before candidates invest time, money, or trust</div>
+        </div>
+        <div class="proof-card">
+          <div class="value">Clear</div>
+          <div class="label">Process visibility from eligibility check to onboarding</div>
+        </div>
+        <div class="proof-card">
+          <div class="value">Affordable</div>
+          <div class="label">Practical service cost without hidden confusion or delays</div>
+        </div>
+        <div class="proof-card">
+          <div class="value">Human</div>
+          <div class="label">Real guidance for workers and employers at every step</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREMIUM BALANCED CENTERED CLOSING CTA SECTION -->
+  <section class="closing-section">
+    <div class="wrap closing-content">
+      <h2 data-en="Move forward with proof, clarity, and accountability." data-de="Gehen Sie voran mit Nachweisen, Klarheit und Verbindlichkeit.">Move forward with proof, clarity, and accountability.</h2>
+      <p data-en="Whether you're building a global career path abroad or scaling a specialized internal team, RecruiTrain provides structural verification processing pipelines to step forward safely. Share your parameters with us today." data-de="Egal, ob Sie einen globalen Karriereweg im Ausland anstreben oder ein spezialisiertes internes Team aufbauen möchten – RecruiTrain bietet strukturierte Verifizierungsprozesse für einen sicheren Fortschritt. Teilen Sie uns Ihre Parameter noch heute mit.">Whether you're building a global career path abroad or scaling a specialized internal team, RecruiTrain provides structural verification processing pipelines to step forward safely. Share your parameters with us today.</p>
+      <div class="closing-actions-container">
+        <a href="seekers.html" class="btn btn-primary" data-en="Share your profile" data-de="Profil einreichen">Share your profile</a>
+        <a href="employers.html" class="btn btn-outline" data-en="Tell us your hiring need" data-de="Bedarf mitteilen">Tell us your hiring need</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- PROFESSIONAL COMPREHENSIVE FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-container">
+        <a href="index.html" class="brand-logo">
+          <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+            <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+            <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+            <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+            <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+            <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="-1">Recrui</text>
+            <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+          </svg>
+        </a>
+        <p class="footer-tagline">Proof-based recruitment for skilled talent and trusted employers across Europe.</p>
+      </div>
+      
+      <!-- Column 1: Navigation Matrix -->
+      <div class="footer-col">
+        <h4 data-en="Navigation" data-de="Navigation">Navigation</h4>
+        <ul>
+          <li><a href="index.html" data-en="Home Overview" data-de="Startseite Übersicht">Home Overview</a></li>
+          <li><a href="about.html" data-en="About Our Mission" data-de="Unsere Mission">About Our Mission</a></li>
+          <li><a href="employers.html" data-en="Corporate Solutions" data-de="Arbeitgeber-Lösungen">Corporate Solutions</a></li>
+          <li><a href="seekers.html" data-en="Global Talent Pool" data-de="Bewerber-Pool">Global Talent Pool</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2: Industries Vertical -->
+      <div class="footer-col">
+        <h4 data-en="Industries" data-de="Branchen">Industries</h4>
+        <ul>
+          <li><a href="employers.html#healthcare">Healthcare Systems</a></li>
+          <li><a href="employers.html#trades">Industrial &amp; Trades</a></li>
+          <li><a href="employers.html#it">Information Tech</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Professional Candidate Hub -->
+      <div class="footer-col">
+        <h4 data-en="Candidate Hub" data-de="Bewerber-Center">Candidate Hub</h4>
+        <ul>
+          <li><a href="seekers.html#process">Verification Path</a></li>
+          <li><a href="seekers.html#recognition">Credential Recognition</a></li>
+          <li><a href="seekers.html#language">Language Scaling</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Contact Context -->
+      <div class="footer-col">
+        <h4 data-en="Contact" data-de="Kontakt">Contact</h4>
+        <ul>
+          <li><a href="mailto:info@recruitrain.example">info@recruitrain.example</a></li>
+          <li><a href="#">[Phone / WhatsApp]</a></li>
+          <li><a href="#">[Office Address]</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-grid-bottom" style="margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; font-size: 13px;">
+      <div>&copy; 2026 RecruiTrain. All rights reserved.</div>
+      <div class="footer-bottom-links" style="display: flex; gap: 24px;">
+        <a href="privacy-policy.html" style="color:#7F9DAB; transition: color 0.15s ease;">Privacy policy</a>
+        <a href="terms-and-conditions.html" style="color:#7F9DAB; transition: color 0.15s ease;">Terms &amp; conditions</a>
+        <a href="impressum.html" style="color:#7F9DAB; transition: color 0.15s ease;">Impressum</a>
+        <a href="#" id="cookie-settings-link" style="color:#7F9DAB; transition: color 0.15s ease;">Cookie settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookie consent">
+  <div class="cookie-inner">
+    <p>We use cookies to operate this site and, with your consent, to analyze traffic. You can accept, reject non-essential cookies, or manage preferences. See our <a href="privacy-policy.html">privacy policy</a>.</p>
+    <div class="cookie-actions">
+      <button class="btn btn-outline" id="cookie-manage">Manage preferences</button>
+      <button class="btn btn-outline" id="cookie-reject">Reject non-essential</button>
+      <button class="btn btn-primary" id="cookie-accept">Accept all</button>
+    </div>
+  </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.1.0/iconfont/tabler-icons.min.css">
+<script>
+  // Language Switch & Toggle Engine
+  (function(){
+    var trigger = document.getElementById('global-lang-trigger');
+    var label = document.getElementById('lang-label');
+    var currentLang = 'en';
+
+    function updateDOM(lang) {
+      document.querySelectorAll('[data-en]').forEach(function(el) {
+        var text = el.getAttribute('data-' + lang);
+        if (text) {
+          if(text.indexOf('<') > -1) {
+            el.innerHTML = text;
+          } else {
+            el.textContent = text;
+          }
+        }
+      });
+      label.textContent = lang === 'en' ? 'DE' : 'EN';
+    }
+
+    trigger.addEventListener('click', function(e) {
+      e.preventDefault();
+      currentLang = currentLang === 'en' ? 'de' : 'en';
+      updateDOM(currentLang);
+    });
+
+    // Basic cookie consent handling logic
+    var banner = document.getElementById('cookie-banner');
+    var settingsLink = document.getElementById('cookie-settings-link');
+    var consent = null;
+    try { consent = localStorage.getItem('rt_cookie_consent'); } catch(e) {}
+    if(consent){ banner.style.display = 'none'; }
+    function setConsent(val){
+      try { localStorage.setItem('rt_cookie_consent', val); } catch(e) {}
+      banner.style.display = 'none';
+    }
+    document.getElementById('cookie-accept').addEventListener('click', function(){ setConsent('all'); });
+    document.getElementById('cookie-reject').addEventListener('click', function(){ setConsent('essential'); });
+    document.getElementById('cookie-manage').addEventListener('click', function(){
+      alert('Cookie preference center placeholder - integrate a full consent management platform (e.g. Cookiebot, Usercentrics) before launch.');
+    });
+    settingsLink.addEventListener('click', function(e){
+      e.preventDefault();
+      banner.style.display = 'block';
+    });
+  })();
+</script>
+</body>
+</html>

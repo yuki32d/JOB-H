@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Our Mission | RecruiTrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#16313F; --navy-soft:#1B4965; --teal:#4FA8C0; --teal-light:#EAF5F8; --teal-bg:#F3FAFB; --amber:#E8943C; --ink:#16313F; --muted:#5C7480; --border:#DCE9ED; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:800;color:var(--navy);letter-spacing:-0.02em;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 32px;}
+  .brand-logo {display:flex;align-items:center;height:46px;}
+  .brand-logo svg {height:100%;width:auto;}
+  
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{font-size:15px;font-weight:600;color:var(--navy-soft);position:relative;padding:4px 0;transition:color .15s ease;}
+  .nav-links a:hover{color:var(--teal);}
+  .nav-links a.active{color:var(--teal);}
+  .nav-links a.active::after{content:'';position:absolute;bottom:-14px;left:0;right:0;height:3px;background:var(--teal);border-radius:2px;}
+  
+  .btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:8px;font-weight:600;font-size:15px;cursor:pointer;transition:background .15s ease;border:none;}
+  .btn-primary{background:var(--navy);color:#fff;}
+  .btn-primary:hover{background:var(--teal);}
+
+  .page-hero{background:var(--teal-bg);padding:100px 0 80px;text-align:center;}
+  .page-hero h1{font-size:46px;margin-bottom:20px;line-height:1.15;}
+  .page-hero p{color:var(--muted);font-size:18px;max-width:700px;margin:0 auto;}
+
+  .main-content{padding:90px 0;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-bottom:80px;}
+  .text-block h2{font-size:32px;margin-bottom:20px;}
+  .text-block p{color:var(--muted);margin-bottom:20px;font-size:16px;}
+  
+  .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;}
+  .value-card{background:#fff;border:1px solid var(--border);padding:32px;border-radius:12px;}
+  .value-card h3{font-size:20px;margin-bottom:12px;}
+  .value-card p{color:var(--muted);font-size:15px;}
+
+  /* Comprehensive Professional Footer */
+  footer{background:var(--navy);color:#A9C8D4;padding:80px 0 32px;}
+  .footer-grid{display:grid;grid-template-columns:1.5fr repeat(4, 1fr);gap:40px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .footer-brand-container {display: flex;flex-direction: column;gap: 20px;}
+  .footer-tagline{font-size:14px;max-width:260px;line-height:1.5;color:#7F9DAB;}
+  .footer-col h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:20px;font-family:'Inter',sans-serif;text-transform:uppercase;letter-spacing:0.05em;}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+  .footer-col a{font-size:14px;color:#A9C8D4;transition:color .15s ease;}
+  .footer-col a:hover, .footer-col a:focus-visible{color:#fff;}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;font-size:13px;color:#7F9DAB;flex-wrap:wrap;gap:16px;}
+  .footer-bottom-links{display:flex;gap:24px;flex-wrap:wrap;}
+  .footer-bottom-links a{color:#7F9DAB;transition:color .15s ease;}
+  .footer-bottom-links a:hover{color:#fff;}
+
+  @media(max-width:1024px){
+    .footer-grid{grid-template-columns:1fr 1fr;gap:48px 32px;}
+    .footer-brand-container {grid-column: span 2;}
+  }
+  @media(max-width:560px){
+    .footer-grid{grid-template-columns:1fr;}
+    .footer-brand-container {grid-column: span 1;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="index.html" class="brand-logo" aria-label="RecruiTrain home">
+      <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+        <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+        <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+        <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+        <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+        <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#16313F" letter-spacing="-1">Recrui</text>
+        <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+        <path d="M260 23L272 34L302 14" stroke="#16313F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+        <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#3E7488" letter-spacing="2">Skill • Select • Succeed</text>
+      </svg>
+    </a>
+    <div class="nav-links">
+      <a href="about.html" class="active">About us</a>
+      <a href="employers.html">Employers</a>
+      <a href="seekers.html">Job seekers</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <a href="contact.html" class="btn btn-primary">Get started</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>Accountability in Global Mobility</h1>
+      <p>We are rewriting the rules of cross-border recruitment across Europe by replacing unverified promises with verifiable competence tracking systems.</p>
+    </div>
+  </section>
+
+  <section class="main-content wrap">
+    <div class="grid-2">
+      <div class="text-block">
+        <h2>Who We Are</h2>
+        <p>RecruiTrain was founded to tackle a critical bottleneck in the European economic landscape: the widening structural gap in highly skilled labor lines across healthcare systems, complex technical trades, and software engineering teams.</p>
+        <p>Traditional talent networks often prioritize rapid client matching over long-term candidate verification. We operate differently. By matching specific target-market regulatory frameworks with verified foreign source training early in the life cycle, we protect both the investments of growing enterprises and the career vectors of relocating specialists.</p>
+      </div>
+      <div class="text-block">
+        <h2>Our Core Methodology</h2>
+        <p>Our operational ecosystem focuses on complete step clarity. We believe that global deployment functions sustainably only when candidates realize their true equivalency requirements long before changing their local footprints.</p>
+        <p>Through our customized credential matching pipeline, we process baseline certifications, audit exact language competencies under live stress tests, and align realistic relocation windows with active EU industrial clusters.</p>
+      </div>
+    </div>
+
+    <hr style="border:0; border-top:1px solid var(--border); margin:60px 0;">
+
+    <h2>Our Foundational Pillars</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>01 / absolute proof</h3>
+        <p>We do not forward speculative profiles. Every professional inside our network undergoes explicit technical assessments and official qualification tracking matrices before an employer introduction occurs.</p>
+      </div>
+      <div class="value-card">
+        <h3>02 / balanced support</h3>
+        <p>International placement is a deeply human journey. We actively support candidate adaptation tracks, linguistic transition systems, and administrative documentation flows on both sides of the contract line.</p>
+      </div>
+      <div class="value-card">
+        <h3>03 / cost clarity</h3>
+        <p>We completely reject the opaque premium placement markup models that disrupt corporate budgets. Our framework delivers accessible structures with transparent, milestones-based fee layers.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-container">
+        <a href="index.html" class="brand-logo">
+          <svg viewBox="0 0 350 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M72 18H25V13H72V18Z" fill="#4FA8C0"/>
+            <path d="M15 22C15 15 20.5 9.5 27.5 9.5H75V14.5H27.5C23.5 14.5 20 18 20 22V63C20 67 23.5 70.5 27.5 70.5H62V75.5H27.5C20.5 75.5 15 70 15 63V22Z" fill="#4FA8C0"/>
+            <path d="M20 63L11 78L32 70.5L20 63Z" fill="#4FA8C0"/>
+            <rect x="2" y="14" width="7" height="7" rx="1" fill="#E8943C"/>
+            <rect x="7" y="23" width="7" height="7" rx="1" fill="#E8943C"/>
+            <text x="32" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#FFFFFF" letter-spacing="-1">Recrui</text>
+            <text x="168" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="44" fill="#4FA8C0" letter-spacing="-1">Train</text>
+            <path d="M260 23L272 34L302 14" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="264" cy="18" r="4" fill="#4FA8C0"/>
+            <text x="122" y="76" font-family="'Inter', sans-serif" font-weight="500" font-size="16" fill="#A9C8D4" letter-spacing="2">Skill • Select • Succeed</text>
+          </svg>
+        </a>
+        <p class="footer-tagline" data-en="Proof-based recruitment for skilled talent and trusted employers across Europe." data-de="Nachweisbasierte Personalvermittlung für qualifizierte Fachkräfte und vertrauenswürdige Arbeitgeber in Europa.">Proof-based recruitment for skilled talent and trusted employers across Europe.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Navigation" data-de="Navigation">Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home Overview</a></li>
+          <li><a href="about.html">About Our Mission</a></li>
+          <li><a href="employers.html">Corporate Solutions</a></li>
+          <li><a href="seekers.html">Global Talent Pool</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Industries" data-de="Branchen">Industries</h4>
+        <ul>
+          <li><a href="employers.html">Healthcare Systems</a></li>
+          <li><a href="employers.html">Industrial &amp; Trades</a></li>
+          <li><a href="employers.html">Information Tech</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Candidate Hub" data-de="Bewerber-Center">Candidate Hub</h4>
+        <ul>
+          <li><a href="seekers.html">Verification Path</a></li>
+          <li><a href="seekers.html">Credential Recognition</a></li>
+          <li><a href="seekers.html">Language Scaling</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4 data-en="Contact" data-de="Kontakt">Contact</h4>
+        <ul>
+          <li><a href="mailto:info@recruitrain.example">info@recruitrain.example</a></li>
+          <li><a href="#">[Phone / WhatsApp]</a></li>
+          <li><a href="#">[Office Address]</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 RecruiTrain. All rights reserved.</div>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="terms-and-conditions.html">Terms &amp; conditions</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="#" id="cookie-settings-link">Cookie settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
